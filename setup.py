@@ -15,7 +15,7 @@ setup(
     zip_safe=True,
     maintainer='laboratorio',
     maintainer_email='laboratorio@todo.todo',
-    description='TODO: Package description',
+    description='Ingesta, calibración y procesamiento de imágenes de cámara con ROS 2',
     license='Apache-2.0',
     extras_require={
         'test': [
@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'image_collector = practica2_vision.image_collector_node:main',
         ],
     },
 )

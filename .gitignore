@@ -1,0 +1,6 @@
+# Archivos generados por Python
+__pycache__/
+*.pyc
+
+# Imágenes capturadas durante las pruebas
+captured_images/
