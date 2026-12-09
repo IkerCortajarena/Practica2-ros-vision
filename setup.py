@@ -13,8 +13,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='laboratorio',
-    maintainer_email='laboratorio@todo.todo',
+    maintainer='Iker Cortajarena',
+    maintainer_email='iker.cortajarena@opendeusto.es',
     description='Ingesta, calibración y procesamiento de imágenes de cámara con ROS 2',
     license='Apache-2.0',
     extras_require={

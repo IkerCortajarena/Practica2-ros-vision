@@ -4,7 +4,7 @@
   <name>practica2_vision</name>
   <version>0.0.0</version>
   <description>Ingesta, calibración y procesamiento de imágenes de cámara con ROS 2</description>
-  <maintainer email="laboratorio@todo.todo">laboratorio</maintainer>
+  <maintainer email="iker.cortajarena@opendeusto.es">Iker Cortajarena</maintainer>
   <license>Apache-2.0</license>
 
   <depend>rclpy</depend>
