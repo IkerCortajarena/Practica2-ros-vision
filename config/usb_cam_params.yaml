@@ -1,0 +1,15 @@
+# Parámetros del nodo usb_cam (publicador de imágenes de la cámara).
+# "/**" aplica estos parámetros a cualquier nodo que cargue el archivo.
+/**:
+  ros__parameters:
+    # Dispositivo de vídeo de Linux asociado a la webcam.
+    video_device: "/dev/video0"
+    # MJPEG comprimido: el vídeo sin comprimir (YUYV) llega corrupto cuando la
+    # cámara se comparte con WSL mediante USB/IP por falta de ancho de banda.
+    pixel_format: "mjpeg2rgb"
+    image_width: 640
+    image_height: 480
+    framerate: 15.0
+    # Nombre de la cámara; debe coincidir con "camera_name" del archivo de calibración.
+    camera_name: "webcam"
+    frame_id: "camera"
