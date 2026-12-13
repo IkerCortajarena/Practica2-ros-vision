@@ -1,3 +1,6 @@
+# Calibración intrínseca de la webcam (HP TrueVision HD, 640x480) obtenida con
+# "ros2 run camera_calibration cameracalibrator" usando un tablero de 9x6 esquinas
+# interiores y 45 imágenes. Formato estándar de ROS (sensor_msgs/CameraInfo).
 image_width: 640
 image_height: 480
 camera_name: webcam

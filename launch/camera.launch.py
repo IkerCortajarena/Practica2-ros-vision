@@ -34,12 +34,12 @@ def generate_launch_description() -> LaunchDescription:
     default_params_path: str = os.path.join(
         get_package_share_directory(PACKAGE_NAME), CONFIG_DIRECTORY, USB_CAM_PARAMS_FILE)
 
-    params_file_argument = DeclareLaunchArgument(
+    params_file_argument: DeclareLaunchArgument = DeclareLaunchArgument(
         PARAMS_FILE_ARGUMENT,
         default_value=default_params_path,
         description='Archivo YAML con los parámetros de usb_cam.')
 
-    usb_cam_node = Node(
+    usb_cam_node: Node = Node(
         package='usb_cam',
         executable='usb_cam_node_exe',
         name='usb_cam',

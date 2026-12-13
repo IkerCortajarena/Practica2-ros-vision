@@ -1,3 +1,12 @@
+"""
+Nodo de ROS 2 que corrige la distorsión de la cámara aplicando su calibración con OpenCV.
+
+Lee los parámetros intrínsecos (matriz K y coeficientes de distorsión) del YAML
+generado por ``camera_calibration``, se suscribe a las imágenes originales, las
+convierte a OpenCV con ``cv_bridge``, las corrige con ``cv2.remap`` y publica el
+resultado como un nuevo topic de ROS 2.
+"""
+
 from dataclasses import dataclass
 import os
 from pathlib import Path
@@ -10,6 +19,8 @@ import numpy as np
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from rclpy.publisher import Publisher
+from rclpy.subscription import Subscription
 from sensor_msgs.msg import Image
 import yaml
 
@@ -115,7 +126,7 @@ class ImageRectifierNode(Node):
         """Carga la calibración, precalcula la corrección y crea publicador y suscriptor."""
         super().__init__('image_rectifier')
 
-        calibration_file = Path(self.declare_parameter(
+        calibration_file: Path = Path(self.declare_parameter(
             'calibration_file', DEFAULT_CALIBRATION_FILE).value)
         input_topic: str = self.declare_parameter('input_topic', DEFAULT_INPUT_TOPIC).value
         output_topic: str = self.declare_parameter('output_topic', DEFAULT_OUTPUT_TOPIC).value
@@ -125,8 +136,8 @@ class ImageRectifierNode(Node):
         self._map_x, self._map_y = self._build_undistort_maps(alpha)
 
         self._bridge: CvBridge = CvBridge()
-        self._publisher = self.create_publisher(Image, output_topic, QUEUE_DEPTH)
-        self._subscription = self.create_subscription(
+        self._publisher: Publisher = self.create_publisher(Image, output_topic, QUEUE_DEPTH)
+        self._subscription: Subscription = self.create_subscription(
             Image, input_topic, self._image_callback, QUEUE_DEPTH)
 
         self.get_logger().info(
@@ -153,7 +164,7 @@ class ImageRectifierNode(Node):
             Mapas de coordenadas ``x`` e ``y`` para ``cv2.remap``.
 
         """
-        calibration = self._calibration
+        calibration: CameraCalibration = self._calibration
         # Matriz de cámara de la imagen corregida: ajusta el zoom según alpha.
         new_camera_matrix, _ = cv2.getOptimalNewCameraMatrix(
             calibration.camera_matrix, calibration.distortion_coefficients,
@@ -204,7 +215,7 @@ class ImageRectifierNode(Node):
 def main(args: Optional[list[str]] = None) -> None:
     """Arranca el nodo y lo mantiene activo hasta que se interrumpe."""
     rclpy.init(args=args)
-    node = ImageRectifierNode()
+    node: ImageRectifierNode = ImageRectifierNode()
     try:
         rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):
