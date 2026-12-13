@@ -13,3 +13,5 @@
     # Nombre de la cámara; debe coincidir con "camera_name" del archivo de calibración.
     camera_name: "webcam"
     frame_id: "camera"
+    # Calibración obtenida con camera_calibration; usb_cam la publica en /camera_info.
+    camera_info_url: "package://practica2_vision/config/camera_calibration.yaml"

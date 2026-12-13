@@ -1,0 +1,26 @@
+image_width: 640
+image_height: 480
+camera_name: webcam
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [670.653  ,   0.     , 326.38612,
+           0.     , 674.81916, 220.14658,
+           0.     ,   0.     ,   1.     ]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [-0.184736, 0.227674, 0.004585, 0.001899, 0.000000]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1., 0., 0.,
+         0., 1., 0.,
+         0., 0., 1.]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [648.61365,   0.     , 327.08272,   0.     ,
+           0.     , 660.05322, 220.26143,   0.     ,
+           0.     ,   0.     ,   1.     ,   0.     ]
