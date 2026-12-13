@@ -1,26 +1,22 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>launcher_robots_lab_robotica</name>
-  <version>1.0.0</version>
-  <description>Lanzadores, descripciones (xacro), calibraciones y configuración de MoveIt 2 de los robots UR3e + RG2 del laboratorio de robótica</description>
-  <maintainer email="ignacio@todo.todo">ignacio</maintainer>
-  <license>TODO</license>
+  <name>practica2_vision</name>
+  <version>0.0.0</version>
+  <description>Ingesta, calibración y procesamiento de imágenes de cámara con ROS 2</description>
+  <maintainer email="iker.cortajarena@opendeusto.es">Iker Cortajarena</maintainer>
+  <license>Apache-2.0</license>
 
-  <exec_depend>rclpy</exec_depend>
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>cv_bridge</depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>usb_cam</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
-  <exec_depend>xacro</exec_depend>
-  <exec_depend>robot_state_publisher</exec_depend>
-  <exec_depend>rviz2</exec_depend>
-  <exec_depend>ur_robot_driver</exec_depend>
-  <exec_depend>ur_description</exec_depend>
-  <exec_depend>moveit</exec_depend>
-  <exec_depend>moveit_configs_utils</exec_depend>
-  <exec_depend>moveit_ros_move_group</exec_depend>
-  <exec_depend>usb_cam</exec_depend>
-  <exec_depend>rqt_image_view</exec_depend>
-  <exec_depend>rg2_driver</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
